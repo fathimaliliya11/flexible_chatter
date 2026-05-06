@@ -1,281 +1,136 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flexible Chatter</title>
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-
-body{
-    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-    color:#2c2c2a;
-    background:#fff;
-}
-
-/* HERO */
-.hero{
-    background:linear-gradient(135deg,#714b67,#3f243a);
-    color:#fff;
-    padding:80px 25px;
-    text-align:center;
-}
-.hero h1{
-    font-size:42px;
-    font-weight:700;
-}
-.hero p{
-    font-size:18px;
-    margin-top:10px;
-    opacity:.9;
-}
-.sub{
-    margin-top:8px;
-    font-size:14px;
-    opacity:.8;
-}
-.cta{
-    margin-top:25px;
-    display:inline-block;
-    background:#fff;
-    color:#714b67;
-    padding:12px 26px;
-    border-radius:30px;
-    font-weight:600;
-    font-size:14px;
-}
-.badges{
-    margin-top:20px;
-}
-.badge{
-    display:inline-block;
-    margin:5px;
-    padding:6px 14px;
-    border-radius:20px;
-    background:rgba(255,255,255,0.2);
-    border:1px solid rgba(255,255,255,0.3);
-    font-size:12px;
-}
-
-/* CONTAINER */
-.container{
-    max-width:900px;
-    margin:auto;
-    padding:55px 25px;
-}
-
-/* SECTION TITLE */
-h2{
-    font-size:26px;
-    color:#714b67;
-    margin-bottom:18px;
-}
-
-/* PROBLEM BOX */
-.problem{
-    background:#fff4f4;
-    border:1px solid #ffdede;
-    padding:20px;
-    border-radius:12px;
-    margin-bottom:40px;
-}
-.solution{
-    background:#f3f8f5;
-    border:1px solid #d9f0e2;
-    padding:20px;
-    border-radius:12px;
-    margin-bottom:40px;
-}
-
-/* FEATURES */
-.features{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-.feature{
-    padding:22px;
-    border-radius:12px;
-    border:1px solid #eee;
-    background:#faf8fa;
-    transition:.3s;
-}
-.feature:hover{
-    transform:translateY(-5px);
-    box-shadow:0 8px 25px rgba(0,0,0,0.08);
-}
-.feature h3{
-    font-size:16px;
-    margin-bottom:8px;
-}
-.feature p{
-    font-size:13px;
-    color:#666;
-}
-
-/* STRIP */
-.strip{
-    margin:50px 0;
-    padding:25px;
-    text-align:center;
-    background:#f5f1f4;
-    border-radius:12px;
-    font-size:15px;
-}
-.strip strong{
-    color:#714b67;
-}
-
-/* STEPS */
-.step{
-    display:flex;
-    gap:15px;
-    margin-bottom:15px;
-}
-.num{
-    width:32px;
-    height:32px;
-    background:#714b67;
-    color:#fff;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-weight:600;
-}
-
-/* TABLE */
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-th{
-    background:#714b67;
-    color:#fff;
-    padding:10px;
-}
-td{
-    padding:10px;
-    border-bottom:1px solid #eee;
-}
-
-/* FOOTER */
-.footer{
-    text-align:center;
-    padding:30px;
-    font-size:13px;
-    color:#777;
-    background:#faf8fa;
-}
-.footer strong{
-    color:#714b67;
-}
-</style>
-</head>
-
-<body>
+<div style="max-width:900px;margin:auto;font-family:Arial, sans-serif;line-height:1.6;color:#333;">
 
 <!-- HERO -->
-<div class="hero">
-    <h1>Flexible Chatter</h1>
-    <p>Finally — control your Odoo chatter the way you want.</p>
-    <div class="sub">Resize • Collapse • Save your preference automatically</div>
+<div style="text-align:center;padding:40px 20px;">
+    <h1 style="font-size:36px;color:#714b67;margin-bottom:10px;">Flexible Chatter</h1>
 
-    <div class="badges">
-        <span class="badge">Odoo 19</span>
-        <span class="badge">Free</span>
-        <span class="badge">No Setup</span>
-        <span class="badge">LGPL-3</span>
+    <p style="font-size:18px;margin-bottom:10px;">
+        Finally — control your Odoo chatter the way you want.
+    </p>
+
+    <p style="font-size:14px;color:#666;">
+        Resize • Collapse • Save your preference automatically
+    </p>
+
+    <div style="margin-top:15px;">
+        <span style="margin:5px;padding:6px 12px;background:#eee;border-radius:15px;font-size:12px;">Odoo 19</span>
+        <span style="margin:5px;padding:6px 12px;background:#eee;border-radius:15px;font-size:12px;">Free</span>
+        <span style="margin:5px;padding:6px 12px;background:#eee;border-radius:15px;font-size:12px;">No Setup</span>
+        <span style="margin:5px;padding:6px 12px;background:#eee;border-radius:15px;font-size:12px;">LGPL-3</span>
     </div>
 
-    <div class="cta">⚡ Install & Improve Productivity</div>
-</div>
-
-<div class="container">
-
-<!-- PROBLEM -->
-<div class="problem">
-    ❌ <strong>Tired of fixed chatter width?</strong><br>
-    Wasting space… scrolling too much… or feeling cramped while working?
-</div>
-
-<!-- SOLUTION -->
-<div class="solution">
-    ✅ <strong>Flexible Chatter fixes it instantly.</strong><br>
-    Resize, collapse, and let Odoo adapt to your workflow — not the other way around.
-</div>
-
-<h2>🔥 Key Benefits</h2>
-
-<div class="features">
-    <div class="feature">
-        <h3>↔ Full Control</h3>
-        <p>Drag and resize chatter exactly how you like.</p>
-    </div>
-
-    <div class="feature">
-        <h3>💾 Smart Memory</h3>
-        <p>Your preference is saved automatically.</p>
-    </div>
-
-    <div class="feature">
-        <h3>⚡ Instant Workspace Boost</h3>
-        <p>Collapse chatter to maximize screen space.</p>
-    </div>
-
-    <div class="feature">
-        <h3>🔒 Safe & Clean</h3>
-        <p>No core changes. 100% compatible.</p>
-    </div>
-
-    <div class="feature">
-        <h3>📱 Works Everywhere</h3>
-        <p>Desktop, tablet, and touch devices.</p>
-    </div>
-
-    <div class="feature">
-        <h3>🚀 Zero Configuration</h3>
-        <p>Install and it just works.</p>
+    <div style="margin-top:20px;font-weight:bold;color:#714b67;">
+        ⚡ Install & Improve Productivity
     </div>
 </div>
 
-<div class="strip">
-    💡 <strong>Built for real users</strong> — less UI frustration, more productivity.
+<hr>
+
+<!-- PROBLEM / SOLUTION -->
+<div style="text-align:center;padding:20px;">
+    <p style="color:#c0392b;font-weight:bold;">
+        ❌ Tired of fixed chatter width?
+    </p>
+    <p style="color:#555;">
+        Wasting space… scrolling too much… or feeling cramped while working?
+    </p>
+
+    <p style="margin-top:15px;color:#27ae60;font-weight:bold;">
+        ✅ Flexible Chatter fixes it instantly.
+    </p>
+    <p style="color:#555;">
+        Resize, collapse, and let Odoo adapt to your workflow — not the other way around.
+    </p>
 </div>
 
-<h2>⚙️ How it works</h2>
+<hr>
 
-<div class="step"><div class="num">1</div><div>Install module</div></div>
-<div class="step"><div class="num">2</div><div>Open any chatter-enabled form</div></div>
-<div class="step"><div class="num">3</div><div>Drag, resize, collapse — done</div></div>
+<!-- BENEFITS -->
+<h2 style="text-align:center;color:#714b67;">🔥 Key Benefits</h2>
 
-<h2>📦 Compatibility</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-top:20px;">
 
-<table>
-<tr>
-    <th>Version</th>
+<div style="padding:15px;border:1px solid #eee;border-radius:10px;">
+<b>↔ Full Control</b>
+<p>Drag and resize chatter exactly how you like.</p>
+</div>
+
+<div style="padding:15px;border:1px solid #eee;border-radius:10px;">
+<b>💾 Smart Memory</b>
+<p>Your preference is saved automatically.</p>
+</div>
+
+<div style="padding:15px;border:1px solid #eee;border-radius:10px;">
+<b>⚡ Instant Workspace Boost</b>
+<p>Collapse chatter to maximize screen space.</p>
+</div>
+
+<div style="padding:15px;border:1px solid #eee;border-radius:10px;">
+<b>🔒 Safe & Clean</b>
+<p>No core changes. 100% compatible.</p>
+</div>
+
+<div style="padding:15px;border:1px solid #eee;border-radius:10px;">
+<b>📱 Works Everywhere</b>
+<p>Desktop, tablet, and touch devices.</p>
+</div>
+
+<div style="padding:15px;border:1px solid #eee;border-radius:10px;">
+<b>🚀 Zero Configuration</b>
+<p>Install and it just works.</p>
+</div>
+
+</div>
+
+<!-- STRIP -->
+<div style="text-align:center;margin:30px 0;padding:15px;background:#f5f1f4;border-radius:10px;">
+💡 <b>Built for real users</b> — less UI frustration, more productivity.
+</div>
+
+<hr>
+
+<!-- HOW IT WORKS -->
+<h2 style="text-align:center;color:#714b67;">⚙️ How it works</h2>
+
+<div style="text-align:center;margin-top:20px;">
+<p><b>1.</b> Install module</p>
+<p><b>2.</b> Open any chatter-enabled form</p>
+<p><b>3.</b> Drag, resize, collapse — done</p>
+</div>
+
+<hr>
+
+<!-- COMPATIBILITY -->
+<h2 style="text-align:center;color:#714b67;">📦 Compatibility</h2>
+
+<table style="width:100%;margin-top:15px;border-collapse:collapse;text-align:center;">
+<tr style="background:#714b67;color:#fff;">
+    <th style="padding:10px;">Version</th>
     <th>Community</th>
     <th>Enterprise</th>
 </tr>
 <tr>
-    <td>19.0</td>
+    <td style="padding:10px;">19.0</td>
     <td>✓</td>
     <td>✓</td>
 </tr>
 </table>
 
-<h2>🧠 Technical Highlights</h2>
-<p style="font-size:14px;color:#666;">
-Uses MutationObserver for dynamic UI injection. No core modification.
-Preferences stored locally (localStorage). Lightweight and fast.
+<hr>
+
+<!-- TECH -->
+<h2 style="text-align:center;color:#714b67;">🧠 Technical Highlights</h2>
+
+<p style="text-align:center;color:#555;">
+Uses MutationObserver for dynamic UI injection.<br>
+No core modification.<br>
+Preferences stored locally (localStorage).<br>
+Lightweight and fast.
 </p>
 
+<!-- FOOTER -->
+<div style="text-align:center;margin-top:30px;color:#777;font-size:13px;">
+<b>Flexible Chatter</b> · Free Module · Built for Odoo 19
 </div>
 
-<div class="footer">
-    <strong>Flexible Chatter</strong> · Free Module · Built for Odoo 19
 </div>
-
-</body>
-</html>
