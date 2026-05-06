@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexible Chatter</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #2c2c2a;
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            background: linear-gradient(135deg, #714b67 0%, #4a2d44 100%);
+            color: #fff;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.15);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .hero p {
+            font-size: 18px;
+            opacity: 0.85;
+            max-width: 520px;
+            margin: 0 auto 28px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 20px;
+            padding: 6px 18px;
+            font-size: 13px;
+            margin: 4px;
+        }
+
+        /* ── Body layout ── */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 48px 32px;
+        }
+
+        /* ── Section headings ── */
+        h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #714b67;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0e8ee;
+        }
+
+        /* ── Feature grid ── */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+        .feature-card {
+            background: #faf8fa;
+            border: 1px solid #ede5eb;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c2c2a;
+        }
+        .feature-card p {
+            font-size: 13px;
+            color: #5f5e5a;
+            line-height: 1.5;
+        }
+
+        /* ── Screenshot mockup ── */
+        .mockup-wrap {
+            background: #f5f1f4;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        .mockup {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+            max-width: 720px;
+        }
+        .mockup-bar {
+            background: #f8f8f8;
+            border-bottom: 1px solid #e8e8e8;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot-r { background: #ff5f57; }
+        .dot-y { background: #febc2e; }
+        .dot-g { background: #28c840; }
+        .mockup-body {
+            display: flex;
+            height: 340px;
+        }
+        .mock-form {
+            flex: 1;
+            padding: 24px;
+            background: #fff;
+            border-right: 1px solid #e8e8e8;
+        }
+        .mock-form-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c2c2a;
+            margin-bottom: 16px;
+        }
+        .mock-field { margin-bottom: 14px; }
+        .mock-label { font-size: 11px; color: #888; margin-bottom: 4px; }
+        .mock-value {
+            height: 10px;
+            background: #e8e8e8;
+            border-radius: 5px;
+        }
+        .mock-value.short { width: 55%; }
+        .mock-value.medium { width: 75%; }
+        .mock-value.long { width: 90%; }
+
+        /* The drag handle in the mockup */
+        .mock-handle-zone {
+            width: 14px;
+            background: #f5f1f4;
+            position: relative;
+            cursor: col-resize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mock-handle-pill {
+            width: 4px;
+            height: 48px;
+            background: #714b67;
+            border-radius: 3px;
+            opacity: 0.8;
+        }
+
+        .mock-chatter {
+            width: 280px;
+            padding: 16px;
+            background: #fff;
+        }
+        .mock-chatter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .mock-tab {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: #714b67;
+            color: #fff;
+        }
+        .mock-tab.inactive {
+            background: #f0e8ee;
+            color: #714b67;
+        }
+        .mock-message {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .mock-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #714b67;
+            flex-shrink: 0;
+        }
+        .mock-avatar.gray { background: #b4b2a9; }
+        .mock-msg-content { flex: 1; }
+        .mock-msg-name { font-size: 11px; font-weight: 600; color: #2c2c2a; margin-bottom: 4px; }
+        .mock-msg-line { height: 8px; background: #e8e8e8; border-radius: 4px; margin-bottom: 4px; }
+        .mock-msg-line.s { width: 60%; }
+
+        .mockup-caption {
+            font-size: 13px;
+            color: #888;
+            margin-top: 16px;
+        }
+        .mockup-caption strong { color: #714b67; }
+
+        /* ── How it works steps ── */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #714b67;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .step-text h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .step-text p { font-size: 13px; color: #5f5e5a; }
+
+        /* ── Compatibility ── */
+        .compat-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 48px;
+        }
+        .compat-table th {
+            background: #714b67;
+            color: #fff;
+            padding: 10px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .compat-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #ede5eb;
+        }
+        .compat-table tr:last-child td { border-bottom: none; }
+        .compat-table tr:nth-child(even) td { background: #faf8fa; }
+        .check { color: #1d9e75; font-weight: bold; }
+
+        /* ── Footer strip ── */
+        .footer-strip {
+            background: #faf8fa;
+            border-top: 1px solid #ede5eb;
+            padding: 28px 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #888;
+        }
+        .footer-strip strong { color: #714b67; }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+    <div class="hero-icon">↔</div>
+    <h1>Flexible Chatter</h1>
+    <p>Resize, collapse, and personalise the Odoo chatter panel — your way, every time.</p>
+    <div>
+        <span class="badge">✓ Odoo 19</span>
+        <span class="badge">✓ Free</span>
+        <span class="badge">✓ No configuration</span>
+        <span class="badge">✓ LGPL-3</span>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Features -->
+    <h2>What it does</h2>
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon">↔</div>
+            <h3>Drag to resize</h3>
+            <p>A slim drag handle appears on the left edge of the chatter. Grab it and drag left or right to set exactly the width you need.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💾</div>
+            <h3>Remembers your preference</h3>
+            <p>Your chosen width is saved automatically in localStorage and restored every time you open a form — no re-adjusting needed.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⟨</div>
+            <h3>Collapse &amp; expand</h3>
+            <p>A small button lets you collapse the chatter to a thin strip to maximise form real estate, and expand it again with one click.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">↺</div>
+            <h3>Double-click to reset</h3>
+            <p>Double-click the drag handle at any time to instantly snap back to the default chatter width.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Safe &amp; non-invasive</h3>
+            <p>Uses a MutationObserver to attach the handle without patching any Odoo components. Plays nicely with other modules.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Touch support</h3>
+            <p>Works on tablets and touchscreen devices — drag the handle with your finger just like on desktop.</p>
+        </div>
+    </div>
+
+    <!-- Visual mockup -->
+    <h2>How it looks</h2>
+    <div class="mockup-wrap">
+        <div class="mockup">
+            <div class="mockup-bar">
+                <div class="dot dot-r"></div>
+                <div class="dot dot-y"></div>
+                <div class="dot dot-g"></div>
+                <span style="font-size:12px; color:#aaa; margin-left:12px;">Odoo CRM — Ac Cleaning</span>
+            </div>
+            <div class="mockup-body">
+                <!-- Form -->
+                <div class="mock-form">
+                    <div class="mock-form-title">Ac Cleaning</div>
+                    <div class="mock-field">
+                        <div class="mock-label">CUSTOMER</div>
+                        <div class="mock-value short"></div>
+                    </div>
+                    <div class="mock-field">
+                        <div class="mock-label">EXPECTED REVENUE</div>
+                        <div class="mock-value medium"></div>
+                    </div>
+                    <div class="mock-field">
+                        <div class="mock-label">SALESPERSON</div>
+                        <div class="mock-value long"></div>
+                    </div>
+                    <div class="mock-field">
+                        <div class="mock-label">EMAIL</div>
+                        <div class="mock-value medium"></div>
+                    </div>
+                </div>
+
+                <!-- Drag handle -->
+                <div class="mock-handle-zone">
+                    <div class="mock-handle-pill"></div>
+                </div>
+
+                <!-- Chatter -->
+                <div class="mock-chatter">
+                    <div class="mock-chatter-tabs">
+                        <div class="mock-tab">Send message</div>
+                        <div class="mock-tab inactive">Log note</div>
+                    </div>
+                    <div class="mock-message">
+                        <div class="mock-avatar gray"></div>
+                        <div class="mock-msg-content">
+                            <div class="mock-msg-name">OdooBot</div>
+                            <div class="mock-msg-line"></div>
+                            <div class="mock-msg-line s"></div>
+                        </div>
+                    </div>
+                    <div class="mock-message">
+                        <div class="mock-avatar"></div>
+                        <div class="mock-msg-content">
+                            <div class="mock-msg-name">Administrator</div>
+                            <div class="mock-msg-line s"></div>
+                        </div>
+                    </div>
+                    <div class="mock-message">
+                        <div class="mock-avatar"></div>
+                        <div class="mock-msg-content">
+                            <div class="mock-msg-name">Administrator</div>
+                            <div class="mock-msg-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mockup-caption">
+            The <strong>purple drag handle</strong> sits between the form and chatter — drag it to resize
+        </div>
+    </div>
+
+    <!-- How it works -->
+    <h2>How it works</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+                <h3>Install the module</h3>
+                <p>Drop it in your addons folder, restart Odoo, and install from the Apps menu. No further configuration needed.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+                <h3>Open any form with a chatter</h3>
+                <p>The drag handle appears automatically on CRM leads, contacts, sales orders, purchase orders, and any other model that uses the chatter.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+                <h3>Drag to your preferred width</h3>
+                <p>Grab the handle and drag. The width is saved immediately and will be restored on your next visit — even after a browser refresh.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-text">
+                <h3>Collapse when you need more space</h3>
+                <p>Click the small circular button to collapse the chatter to a 32px strip. Click again to restore it to its previous size.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compatibility -->
+    <h2>Compatibility</h2>
+    <table class="compat-table">
+        <thead>
+            <tr>
+                <th>Odoo Version</th>
+                <th>Community</th>
+                <th>Enterprise</th>
+                <th>Odoo.sh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>19.0</strong></td>
+                <td class="check">✓ Supported</td>
+                <td class="check">✓ Supported</td>
+                <td class="check">✓ Supported</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Technical notes -->
+    <h2>Technical notes</h2>
+    <p style="font-size:14px; color:#5f5e5a; margin-bottom:12px;">
+        This module works by attaching a <strong>MutationObserver</strong> to the document body that watches for the chatter container element (<code>.o-mail-ChatterContainer</code>) being added to the DOM. When detected, it injects a lightweight drag handle and collapse button without modifying any Odoo components, XML views, or Python models.
+    </p>
+    <p style="font-size:14px; color:#5f5e5a; margin-bottom:12px;">
+        Width preference is stored per-browser in <code>localStorage</code> under the key <code>flexible_chatter.width</code>. No data is collected, transmitted, or stored server-side.
+    </p>
+    <p style="font-size:14px; color:#5f5e5a;">
+        The module depends only on <strong>mail</strong> and <strong>web</strong> — the two modules present in every Odoo installation.
+    </p>
+
+</div>
+
+<div class="footer-strip">
+    <strong>Flexible Chatter</strong> &nbsp;·&nbsp; Version 19.0.1.0.0 &nbsp;·&nbsp; License: LGPL-3 &nbsp;·&nbsp; Free to use
+</div>
+
+</body>
+</html>
